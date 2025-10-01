@@ -1,0 +1,288 @@
+№1 Two cube sums
+function hasTwoCubeSums(n) {
+	const cubes= {};
+  const results= [];
+  for (let i =1; i <=Math.cbrt(n); i++){
+    const cube = i ** 3;
+    if(cube < n){
+      cubes [cube] = i;
+    }
+  }
+  const cubeKeys = Object.keys(cubes);
+  for(let i =0; i < cubeKeys.length; i++){
+    for(let j = i + 1; j < cubeKeys.length; j++){
+     const sum = Number(cubeKeys[i]) +  Number(cubeKeys[j]);
+      if(sum === n){
+        const a = cubes[cubeKeys[i]];
+        const b = cubes[cubeKeys[j]];
+        if(a !== b){
+          results.push([a,b]);
+        }
+      }
+    }
+  }
+  return results.length >= 2;
+}
+
+№2 IPv4 Parser
+function ipv4Parser(ip, mask){
+  const ipParts = ip.split('.').map(Number);
+  const maskParts = mask.split('.').map(Number);
+  
+  const netblock = [];
+  const hostid = [];
+  
+  for (let i=0; i < 4; i++){
+    netblock[i] = ipParts[i] & maskParts[i];
+    hostid[i]= ipParts[i] - netblock[i];
+  }
+  
+   const netblockstr = netblock.join('.');
+   const hostidstr = hostid.join('.');
+  
+  return [netblockstr,hostidstr];
+}
+
+№3 What century is it?
+function whatCentury(year) {
+    const yearNum = parseInt(year);
+    const century = Math.ceil(yearNum / 100);
+  
+    let suffix;
+    if (century % 10 === 1 && century % 100 !== 11) {
+        suffix = "st";
+    } else if (century % 10 === 2 && century % 100 !== 12) {
+        suffix = "nd";
+    } else if (century % 10 === 3 && century % 100 !== 13) {
+        suffix = "rd";
+    } else {
+        suffix = "th";
+    }
+  
+    return `${century}${suffix}`;
+}
+
+№4 Find the missing term in an Arithmetic Progression
+function findMissing(arr) {
+    const n = arr.length;
+
+    const d = (arr[n - 1] - arr[0]) / n;
+
+    for (let i = 0; i < n - 1; i++) {
+        if (arr[i + 1] - arr[i] !== d) {
+        
+            return arr[i] + d;
+        }
+    }
+}
+
+№5 Primes in numbers
+function primeFactors(n){
+    let factors = {};
+    let num = n;
+
+    while (num % 2 === 0) {
+        factors[2] = (factors[2] || 0) + 1;
+        num /= 2;
+    }
+
+    for (let i = 3; i <= Math.sqrt(num); i += 2) {
+        while (num % i === 0) {
+            factors[i] = (factors[i] || 0) + 1;
+            num /= i;
+        }
+    }
+
+    if (num > 2) {
+        factors[num] = (factors[num] || 0) + 1;
+    }
+
+    let result = '';
+    for (let prime in factors) {
+        if (factors[prime] > 1) {
+            result += `(${prime}**${factors[prime]})`;
+        } else {
+            result += `(${prime})`;
+        }
+    }
+
+    return result;
+}
+
+№6 WeIrD StRiNg CaSe
+function toWeirdCase(string) {
+    return string.replace(/\w+/g, word => 
+        word.replace(/./g, (char, index) => 
+            index % 2 ? char.toLowerCase() : char.toUpperCase()
+        )
+    );
+}
+
+№7 Mexican Wave
+function wave(str) {
+    let result = [];  
+    for (let i = 0; i < str.length; i++) {
+        if (str[i] === ' ') continue;
+        
+        let waveStr = str.slice(0, i) + 
+                     str[i].toUpperCase() + 
+                     str.slice(i + 1);
+        
+        result.push(waveStr);
+    }
+    
+    return result;
+}
+
+№ 8 Write Number in Expanded Form
+function expandedForm(num) {
+    let result = [];
+    let multiplier = 1;
+    
+    while (num > 0) {
+        const digit = num % 10;
+        if (digit !== 0) {
+            result.unshift(digit * multiplier);
+        }
+        num = Math.floor(num / 10);
+        multiplier *= 10;
+    }
+    
+    return result.join(' + ');
+}
+
+№9 Split Strings
+function solution(str){
+   let result = [];
+  let i =0;
+  while ( i < str.length){
+    result.push(str.substr(i,2).padEnd(2, '_'));
+    i += 2;
+  }
+  return result;
+}
+
+№10 Lottery Ticket
+function bingo(ticket, win) {
+    const miniWins = ticket.filter(([str, num]) => 
+        str.split('').some(char => char.charCodeAt(0) === num)
+    ).length;
+    
+    return miniWins >= win ? 'Winner!' : 'Loser!';
+}
+
+№11 Extract the domain name from a URL
+function domainName(url){
+  url = url.replace(/^(https?:\/\/)?(www\.)?/, '')
+  return url.split(/[.\/]/)[0];
+}
+
+№12 Find the Nth longest string in an Array
+function longest(arr, n) {
+  return arr
+        .map((str, index) => ({ str, index }))
+        .sort((a, b) => b.str.length - a.str.length || a.index - b.index)
+        [n - 1].str;
+}
+
+№13 Convert A Hex String To RGB
+function hexStringToRGB(hexString) {
+    const hex = hexString.slice(1);
+    return {
+        r: parseInt(hex.slice(0, 2), 16),
+        g: parseInt(hex.slice(2, 4), 16),
+        b: parseInt(hex.slice(4, 6), 16)
+    };
+}
+
+№14 Circularly Sorted Array
+function isCircleSorted( arr ){
+  let count = 0;
+    const n = arr.length;
+
+    for (let i = 0; i < n; i++) {
+        if (arr[i] > arr[(i + 1) % n]) {
+            count++;
+        }
+        if (count > 1) {
+            return false;
+        }
+    }
+    
+    return true;
+}
+
+№15 T.T.T.33: Grandfather clock
+function howManyTimes(time1Str,time2Str){
+  let t1 = new Date(time1Str);
+    const t2 = new Date(time2Str);
+    let count = 0;
+
+    while (t1 < t2) {
+        const minutes = t1.getMinutes();
+        const seconds = t1.getSeconds();
+        const hours = t1.getHours();
+        const hour12 = hours % 12 || 12;
+   if (minutes === 0 && seconds === 0) {
+            
+            const strikes = hour12;
+            const endStrike = new Date(t1.getTime() + strikes * 1000);
+            if (endStrike <= t2) {
+                count += strikes;
+                t1 = endStrike;
+            } else {
+             
+                count += Math.floor((t2 - t1) / 1000);
+                break;
+            }
+        } else if (minutes === 30 && seconds === 0) {
+          
+            const endStrike = new Date(t1.getTime() + 1000);
+          if (endStrike <= t2) {
+                count += 1;
+                t1 = endStrike;
+            } else {
+                count += 1;
+                break;
+            }
+        } else {
+       
+            if (minutes < 30) {
+                t1 = new Date(t1.getTime());
+                t1.setMinutes(30, 0, 0);
+            } else if (minutes < 59 || seconds < 59) {
+                t1 = new Date(t1.getTime());
+                t1.setHours(t1.getHours() + 1, 0, 0, 0);
+            }
+            if (t1 > t2) break;
+        }
+    }
+
+    return count;
+}
+
+№16 Array Helpers
+Array.prototype.square = function() {
+    return this.map(num => num * num);
+};
+
+Array.prototype.cube = function() {
+    return this.map(num => num * num * num);
+};
+
+Array.prototype.sum = function() {
+    return this.reduce((total, num) => total + num, 0);
+};
+
+Array.prototype.average = function() {
+    if (this.length === 0) return NaN;
+    return this.sum() / this.length;
+};
+
+Array.prototype.even = function() {
+    return this.filter(num => num % 2 === 0);
+};
+
+Array.prototype.odd = function() {
+    return this.filter(num => num % 2 !== 0);
+};
